@@ -1739,6 +1739,7 @@ def build_clusters(args, outbase, chrom):
                     is_clip = cig[0] == 4
 
                     if is_clip and cig[1] > max_te_len:
+                        b += cig[1]
                         continue
 
                     clip_end = None
@@ -1765,6 +1766,7 @@ def build_clusters(args, outbase, chrom):
 
                     if r_pos is None:
                         logger.debug('skip read warning: %s' % read.qname)
+                        b += cig[1]
                         continue
 
                     r_start = None
